@@ -3,12 +3,12 @@
 本文档整理一套适合家庭 NAS 的媒体管理方案，目标组件为：
 
 - `MoviePilot`：负责自动化订阅、整理、入库
-- `qBittorrent`：负责 BT 下载
+- `qBittorrent`：负责下载
 - `Infuse`：负责 Apple TV / iPhone / iPad / Mac 播放
 
-本文档只覆盖合法自有内容、公开可用资源或你有权使用的数据源。对于私有追踪站、邀请码站、受限站点或可能涉及未授权内容获取的接入细节，不在本文档中提供。
+本文档只覆盖合法自有内容、公开可用资源或你有权使用的数据源。对于私有追踪站、邀请码站、受限站点或其他可能涉及未授权内容获取的接入细节，不在本文档中提供。
 
-另外，本文档已经参考过你之前的本地手册，并保留了你原先环境里比较关键的约定：
+另外，本文档已经参考过你之前的本地手册，并保留了原先环境里比较关键的约定：
 
 - `MoviePilot`: `13000`
 - `qBittorrent`: `8085`
@@ -24,7 +24,7 @@
 
 建议把“下载目录”和“媒体库目录”分开：
 
-- 下载目录：给 `qBittorrent` 使用，保存未整理种子内容
+- 下载目录：给 `qBittorrent` 使用，保存未整理内容
 - 媒体库目录：给 `MoviePilot` 整理后输出，供 `Infuse` 扫描和播放
 
 如果你是群晖或其他 Linux NAS，推荐类似目录：
@@ -71,13 +71,14 @@
 
 - `MoviePilot` 和 `qBittorrent` 容器内必须看到一致的下载路径
 - `MoviePilot` 整理输出目录不要直接指向未完成下载目录
-- `Infuse` 优先挂载整理后的媒体库，而不是 BT 下载目录
+- `Infuse` 优先挂载整理后的媒体库，而不是下载目录
 
 ## 3. Docker Compose 示例
 
 示例文件：
 
-- [docker-compose.media-stack.example.yml](/D:/NASprojects/docker-compose.media-stack.example.yml)
+- [docker-compose.media-stack.example.yml](../docker-compose.media-stack.example.yml)
+- [.env.example](../.env.example)
 
 你需要至少替换这些变量：
 
@@ -193,7 +194,7 @@
 
 根据 Firecore 官方支持文档，`Infuse` 可以直接连接 `Plex`、`Emby`、`Jellyfin`，并支持媒体库访问、播放进度同步等能力。
 
-### 方案 C：沿用你旧环境里的 WebDAV 接法
+### 方案 C：沿用旧环境里的 WebDAV 接法
 
 你之前的手册里已经明确写了 `Infuse` 通过 `WebDAV` 连接 NAS，这在 Apple 设备上也完全可行。
 
@@ -202,7 +203,7 @@
 - 在 NAS 上开启 `WebDAV`
 - 使用 `5005` 端口
 - 在 `Infuse` 中添加共享时选择 `WebDAV`
-- 旧手册特别注明“不要选 HTTPS”，如果你现在还没有正确配置证书，可以先按纯内网 `WebDAV` 方式跑通
+- 如果现在还没有正确配置证书，可以先按纯内网 `WebDAV` 方式跑通
 - 添加后只收藏 `Media` 下的电影和电视剧目录，不要收藏 `downloads`
 
 如果后续你已经配好了证书和反向代理，再考虑切换为 HTTPS。
@@ -244,7 +245,7 @@
 
 ## 10. 关于站点接入
 
-本文档不提供私有追踪站、邀请站、封闭站点或可能涉及未授权内容获取的配置步骤，也不代写这类接入说明。
+本文档不提供私有追踪站、邀请站、封闭站点或其他可能涉及未授权内容获取的配置步骤，也不代写这类接入说明。
 
 如果你有合规、合法、可公开使用的数据源，需要在仓库文档里预留位置，可以单独新增一节：
 
